@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="en"><head><!-- Global Metadata --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="/assets/uploads/me-removebg.png"><meta name="generator" content="Astro v7.3.2"><!-- Canonical URL --><link rel="canonical" href="https://anuradhawick.com/blog/local-llm-agent-setup/"><!-- Primary Meta Tags --><title>My Local LLM Agentic Setup: Agentic Coding on 2× RTX 3090 | Anuradha Wickramarachchi</title><meta name="title" content="My Local LLM Agentic Setup: Agentic Coding on 2× RTX 3090 | Anuradha Wickramarachchi"><meta name="description" content="A self-contained local agentic AI development setup running on 2× RTX 3090 — repo-contained Ollama, Pi and OpenCode harnesses, ECC skills, and an MCP server stack."><meta name="author" content="Anuradha Wickramarachchi"><!-- Open Graph / Facebook --><meta property="og:type" content="article"><meta property="og:url" content="https://anuradhawick.com/blog/local-llm-agent-setup/"><meta property="og:title" content="My Local LLM Agentic Setup: Agentic Coding on 2× RTX 3090 | Anuradha Wickramarachchi"><meta property="og:description" content="A self-contained local agentic AI development setup running on 2× RTX 3090 — repo-contained Ollama, Pi and OpenCode harnesses, ECC skills, and an MCP server stack."><meta property="og:image" content="https://anuradhawick.com/blogs/local-llm-agent-setup/local-llm-agent-setup.png"><meta property="og:site_name" content="Anuradha Wickramarachchi"><!-- Twitter --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://anuradhawick.com/blog/local-llm-agent-setup/"><meta property="twitter:title" content="My Local LLM Agentic Setup: Agentic Coding on 2× RTX 3090 | Anuradha Wickramarachchi"><meta property="twitter:description" content="A self-contained local agentic AI development setup running on 2× RTX 3090 — repo-contained Ollama, Pi and OpenCode harnesses, ECC skills, and an MCP server stack."><meta property="twitter:image" content="https://anuradhawick.com/blogs/local-llm-agent-setup/local-llm-agent-setup.png"><!-- RSS Feed Auto-Discovery --><link rel="alternate" type="application/rss+xml" title="Anuradha Wickramarachchi's Blog RSS Feed" href="/rss.xml"><link rel="sitemap" href="/sitemap-index.xml"><!-- Dark Mode Initialization Script (Prevents Flash of Wrong Theme) --><script>
+  function applyTheme() {
+    const stored = typeof localStorage !== 'undefined' ? localStorage.getItem('theme') : null;
+    const isDark = stored
+      ? stored === 'dark'
+      : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', isDark);
+  }
+
+  applyTheme();
+
+  if (typeof window !== 'undefined' && !window.__themeListenerAttached) {
+    window.__themeListenerAttached = true;
+
+    if (window.matchMedia) {
+      const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      const handleSystemThemeChange = (e) => {
+        // When system theme changes, sync theme and clear manual override so OS preference applies
+        if (typeof localStorage !== 'undefined') {
+          localStorage.removeItem('theme');
+        }
+        document.documentElement.classList.toggle('dark', e.matches);
+      };
+
+      if (mediaQuery.addEventListener) {
+        mediaQuery.addEventListener('change', handleSystemThemeChange);
+      }
+    }
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'theme') {
+        applyTheme();
+      }
+    });
+
+    document.addEventListener('astro:after-swap', applyTheme);
+  }
+</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Anuradha Wickramarachchi","url":"https://anuradhawick.com","image":"https://anuradhawick.com/assets/uploads/me-removebg.png","jobTitle":"Engineer | Scientist | Researcher","worksFor":{"@type":"Organization","name":"AML3D"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Australian National University"},{"@type":"CollegeOrUniversity","name":"University of Moratuwa"}],"sameAs":["https://www.linkedin.com/in/anuradhawick/","https://github.com/anuradhawick","https://scholar.google.com.au/citations?user=u-rFXwUAAAAJ&hl=en","https://bsky.app/profile/anuradhawick.bsky.social","https://anuradhawick.medium.com"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"My Local LLM Agentic Setup: Agentic Coding on 2× RTX 3090","description":"A self-contained local agentic AI development setup running on 2× RTX 3090 — repo-contained Ollama, Pi and OpenCode harnesses, ECC skills, and an MCP server stack.","image":"https://anuradhawick.com/blogs/local-llm-agent-setup/local-llm-agent-setup.png","datePublished":"2026-12-05T00:00:00.000Z","dateModified":"2026-12-05T00:00:00.000Z","author":{"@type":"Person","name":"Anuradha Wickramarachchi","url":"https://anuradhawick.com"},"publisher":{"@type":"Person","name":"Anuradha Wickramarachchi","url":"https://anuradhawick.com"}}</script><link rel="stylesheet" href="/_astro/BaseLayout.lIkPwXh0.css"></head><body class="min-h-screen flex flex-col bg-(--bg-primary) text-(--text-primary) antialiased"><header class="sticky top-0 z-40 w-full backdrop-blur-md bg-(--bg-primary)/85 border-b border-(--border-color)"><div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between"><!-- Brand / Title --><a href="/" class="flex items-center gap-2.5 font-bold text-base sm:text-lg text-(--text-primary) hover:text-(--accent-color) transition-colors"><img src="/assets/uploads/me-removebg.png" alt="Anuradha Wickramarachchi" class="w-8 h-8 rounded-full border border-(--border-color) object-cover bg-slate-200 dark:bg-slate-800"><span>Anuradha Wickramarachchi</span></a><!-- Desktop Nav Links --><nav class="hidden md:flex items-center gap-6 text-sm font-medium"><a href="/" class="transition-colors py-1 text-(--text-secondary) hover:text-(--text-primary)">Home</a><a href="/about" class="transition-colors py-1 text-(--text-secondary) hover:text-(--text-primary)">About</a><a href="/apps" class="transition-colors py-1 text-(--text-secondary) hover:text-(--text-primary)">Tools</a><a href="/templates" class="transition-colors py-1 text-(--text-secondary) hover:text-(--text-primary)">Templates</a><a href="/blog" class="transition-colors py-1 text-(--accent-color) border-b-2 border-(--accent-color) font-semibold">Blog</a><button type="button" aria-label="Toggle dark mode" data-theme-toggle class="p-2 rounded-lg border border-(--border-color) bg-(--bg-secondary) hover:bg-(--bg-tertiary) text-(--text-secondary) transition-colors cursor-pointer"><!-- Sun icon (for dark mode) --><svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg><!-- Moon icon (for light mode) --><svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg></button><script type="module">function e(){document.querySelectorAll(`[data-theme-toggle]`).forEach(e=>{e.dataset.bound||(e.dataset.bound=`true`,e.addEventListener(`click`,()=>{let e=document.documentElement.classList.toggle(`dark`);localStorage.setItem(`theme`,e?`dark`:`light`)}))})}e(),document.addEventListener(`astro:after-swap`,e);</script></nav><!-- Mobile Menu Button & Theme Toggle --><div class="flex items-center gap-2 md:hidden"><button type="button" aria-label="Toggle dark mode" data-theme-toggle class="p-2 rounded-lg border border-(--border-color) bg-(--bg-secondary) hover:bg-(--bg-tertiary) text-(--text-secondary) transition-colors cursor-pointer"><!-- Sun icon (for dark mode) --><svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg><!-- Moon icon (for light mode) --><svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg></button><button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" class="p-2 rounded-lg border border-(--border-color) bg-(--bg-secondary) text-(--text-secondary)"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg></button></div></div><!-- Mobile Dropdown Menu --><div id="mobile-menu" class="hidden md:hidden border-t border-(--border-color) bg-(--bg-primary) px-4 pt-2 pb-4 space-y-2"><a href="/" class="block py-2 px-3 rounded-md text-base text-(--text-secondary) hover:bg-(--bg-secondary)">Home</a><a href="/about" class="block py-2 px-3 rounded-md text-base text-(--text-secondary) hover:bg-(--bg-secondary)">About</a><a href="/apps" class="block py-2 px-3 rounded-md text-base text-(--text-secondary) hover:bg-(--bg-secondary)">Tools</a><a href="/templates" class="block py-2 px-3 rounded-md text-base text-(--text-secondary) hover:bg-(--bg-secondary)">Templates</a><a href="/blog" class="block py-2 px-3 rounded-md text-base bg-(--bg-secondary) text-(--accent-color) font-semibold">Blog</a></div></header><script type="module">function e(){let e=document.getElementById(`mobile-menu-btn`),t=document.getElementById(`mobile-menu`);e&&t&&e.addEventListener(`click`,()=>{t.classList.toggle(`hidden`)})}e(),document.addEventListener(`astro:after-swap`,e);</script><main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-10"><article class="prose"><header class="mb-8 not-prose"><a href="/blog" class="inline-flex items-center gap-1 text-sm text-(--accent-color) hover:underline mb-6 font-medium">&larr; Back to all articles</a><div class="flex items-center gap-3 text-xs text-(--text-muted) mb-3"><time datetime="2026-12-05T00:00:00.000Z">December 5, 2026</time><span class="flex gap-1.5"><span class="px-2 py-0.5 rounded-full bg-(--bg-tertiary) text-(--text-secondary) font-medium">#local-llm</span><span class="px-2 py-0.5 rounded-full bg-(--bg-tertiary) text-(--text-secondary) font-medium">#ollama</span><span class="px-2 py-0.5 rounded-full bg-(--bg-tertiary) text-(--text-secondary) font-medium">#ai-agents</span><span class="px-2 py-0.5 rounded-full bg-(--bg-tertiary) text-(--text-secondary) font-medium">#mcp</span><span class="px-2 py-0.5 rounded-full bg-(--bg-tertiary) text-(--text-secondary) font-medium">#gpu</span></span></div><h1 class="text-3xl sm:text-4xl font-extrabold text-(--text-primary) tracking-tight leading-tight">My Local LLM Agentic Setup: Agentic Coding on 2× RTX 3090</h1><p class="text-lg text-(--text-secondary) mt-3">A self-contained local agentic AI development setup running on 2× RTX 3090 — repo-contained Ollama, Pi and OpenCode harnesses, ECC skills, and an MCP server stack.</p><div class="mt-6 rounded-xl overflow-hidden border border-(--border-color) max-h-96"><img src="/blogs/local-llm-agent-setup/local-llm-agent-setup.png" alt="My Local LLM Agentic Setup: Agentic Coding on 2× RTX 3090" class="w-full h-full object-cover"></div></header><div class="article-content"><p>I’ve been running fully local agentic coding setups for a while, and the pain was never the model — it was everything around it. Model downloads scattered across machines, system-wide services that fight with each other, MCP servers installed per project, and session state that vanishes when you switch machines.</p>
+<p>So I consolidated the whole thing into a single self-contained repo: <a href="https://github.com/anuradhawick/my-local-agent-setup">my-local-agent-setup</a>. Everything — configs, launchers, MCP servers, sessions, and even the inference engine — lives inside it. Here’s what the stack looks like and what actually works.</p>
+<h2 id="hardware-2-rtx-3090-nvlink-48-gb-vram">Hardware: 2× RTX 3090 (NVLink, 48 GB VRAM)</h2>
+<p>The target hardware is two RTX 3090s bridged with NVLink, giving a combined 48 GB of VRAM. That’s the number that matters most: with a 128K context, a 27B–35B model with KV cache needs about 22–28 GB, so both models fit comfortably while leaving headroom for the second GPU.</p>
+<h2 id="inference-repo-contained-ollama">Inference: repo-contained Ollama</h2>
+<p>Rather than relying on the system <code>ollama.service</code>, the repo ships its own user-level Ollama daemon under <code>./data/ollama-bin</code> with models stored under <code>./data/ollama/models</code>. Two big wins:</p>
+<ul>
+<li><strong>No sudo, no systemd conflicts.</strong> It’s just a binary in your repo, started via <code>just start</code>.</li>
+<li><strong>Reproducible.</strong> The binary version (<code>v0.40.21</code>) is known, and <code>just upgrade-ollama</code> bumps it when you want.</li>
+</ul>
+<p>I run two models at 128K context with Flash Attention and a <code>q8_0</code> KV cache:</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Role</th>
+<th>Size</th>
+<th>VRAM @ 128K</th>
+<th>Speed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>qwen3.8:27b</code></td>
+<td>Default deep-reasoning coder</td>
+<td>~17.7 GB</td>
+<td>~22 GB</td>
+<td>~126 tok/s</td>
+</tr>
+<tr>
+<td><code>qwen3.6:35b</code></td>
+<td>Fast MoE secondary</td>
+<td>~22.6 GB</td>
+<td>~28 GB</td>
+<td>~228 tok/s</td>
+</tr>
+</tbody>
+</table>
+<p>That tok/s range is genuinely usable in a TUI, and both models fit simultaneously — you can swap them mid-session without a restart.</p>
+<h2 id="agent-harnesses-pi-and-opencode">Agent harnesses: Pi and OpenCode</h2>
+<p>I run two terminal agents against the same local models so neither is a dead end:</p>
+<ul>
+<li><strong><a href="https://pi.dev/">Pi</a></strong> (<code>@earendil-works/pi-coding-agent</code>) is my default. It’s minimal, has built-in subagents (<code>scout</code>, <code>planner</code>, <code>worker</code>, <code>reviewer</code>) and workflow commands like <code>/implement</code>, <code>/scout-and-plan</code>, and <code>/implement-and-review</code>. I like that MCP exposure is explicit — servers are either <code>direct</code> (always in context) or <code>deferred</code> (available on demand), which matters a lot for moderate-context local models.</li>
+<li><strong><a href="https://opencode.ai/">OpenCode</a></strong> is the alternative TUI, wired to the exact same local models, skills, and MCP servers. Bonus: <code>just web</code> boots a web chat UI bound to <code>0.0.0.0:4096</code>, so I can poke at the agent from my phone on the same LAN.</li>
+</ul>
+<p>On top of both sits the <strong><a href="https://github.com/affaan-m/ecc">ECC</a></strong> operating layer — core profile plus curated TDD, review, and security skills — so both harnesses share the same behavioral rules instead of each accumulating their own.</p>
+<h2 id="the-mcp-stack--and-why-codegraph-is-the-star">The MCP stack — and why CodeGraph is the star</h2>
+<p>This is the part I’d tell anyone starting with local models: <strong>your context budget is the scarcest resource</strong>. The MCP servers I run:</p>
+<ul>
+<li><strong>CodeGraph</strong> (<a href="https://github.com/colbymchenry/codegraph">colbymchenry/codegraph</a>) — a local AST &amp; call-graph index. This is the one I keep as <code>direct</code> in Pi. With a 27B model, reading a 3,000-line file to find one function is a terrible trade; an index that answers “who calls <code>validateSession</code>?” in one tool call is the difference between working and not. You index a repo once (<code>just index /path/to/repo</code>) and the agent navigates by symbols instead of grepping blindly.</li>
+<li><strong>Context7</strong> — up-to-date library/framework docs. Local models are trained on whatever they were trained on; this gets <em>current</em> API docs and examples.</li>
+<li><strong>DeepWiki</strong> — live architecture and docs for any GitHub repo, which is how I onboard into unfamiliar code without burning my own context on exploration.</li>
+<li><strong>Fetch</strong> — live web docs and release notes as markdown.</li>
+<li><strong>Web Search</strong> — zero-key DuckDuckGo search via <code>duckduckgo-mcp-server</code>.</li>
+<li><strong>Browser</strong> — <code>@playwright/mcp</code> driving system Chrome headless, for JS-heavy pages, clicking, screenshots, and QA-ing local apps.</li>
+</ul>
+<p>Everything except CodeGraph is <code>deferred</code> in Pi: the model sees the tool exists and calls it when needed, instead of paying context for every tool description all the time.</p>
+<h2 id="the-day-to-day-workflow">The day-to-day workflow</h2>
+<p>Everything is orchestrated by a <a href="https://just.systems/">justfile</a>, so the muscle memory is short:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">just</span><span style="color:#9ECBFF"> setup</span><span style="color:#6A737D">          # install repo-local tools, ECC core, verify MCP connections</span></span>
+<span class="line"><span style="color:#B392F0">just</span><span style="color:#9ECBFF"> models</span><span style="color:#6A737D">         # start Ollama + pull both models (~40 GB total)</span></span>
+<span class="line"><span style="color:#B392F0">just</span><span style="color:#9ECBFF"> index</span><span style="color:#9ECBFF"> ./myapp</span><span style="color:#6A737D">  # build the CodeGraph AST index for a target repo</span></span>
+<span class="line"><span style="color:#B392F0">just</span><span style="color:#9ECBFF"> pi</span><span style="color:#9ECBFF"> ./myapp</span><span style="color:#6A737D">     # launch Pi (auto-starts Ollama; Ctrl+P switches models)</span></span>
+<span class="line"><span style="color:#B392F0">just</span><span style="color:#9ECBFF"> monitor</span><span style="color:#6A737D">        # ECC Control Pane web UI, live-synced with Pi sessions</span></span></code></pre>
+<p>A few recipes I use more than I expected:</p>
+<ul>
+<li><code>just verify</code> — end-to-end checks: GPU/NVLink, Ollama, tool-calling, MCP, CodeGraph. Run it once after any hardware or binary change.</li>
+<li><code>just sessions</code> / <code>just export-session</code> — Pi sessions are JSONL files in <code>data/pi-sessions/</code>, and I can export one to an interactive HTML report. Great for reviewing what the agent actually did.</li>
+<li><code>just gpu</code> — <code>nvtop</code> on the dual 3090s, watching both cards split the load.</li>
+<li><code>just gpu-tuning</code> — optional persistence mode + 300W power cap on both cards (needs sudo).</li>
+</ul>
+<h2 id="where-id-go-further">Where I’d go further</h2>
+<p>Two optional upgrades are wired in as scripts:</p>
+<ul>
+<li><strong>Strata</strong> (<code>just strata</code>, ~120 GB disk) — swap the Ollama daemon for the <a href="https://github.com/q8atnight/strata-dual-3090">dual-3090 Strata stack</a> to run 125B MoE models. Stop Ollama first so both GPUs are released.</li>
+<li><strong>Zagitta GPU unlock</strong> (<code>just gpu-unlock</code>) — the well-known VRAM unlock mod, cloned and prepared on your system. I keep this as a deliberate, one-command opt-in rather than a surprise.</li>
+</ul>
+<h2 id="try-it">Try it</h2>
+<p>The <a href="https://github.com/anuradhawick/my-local-agent-setup">repo is on GitHub</a> with a full README, the justfile, all launcher scripts, and <code>.env.example</code> for swapping models, context length, or adding a <code>CONTEXT7_API_KEY</code>. It’s honest about what it is: a self-contained, opinionated setup that works on 2× 3090s — I’d happily take PRs for other VRAM budgets.</p>
+</div><footer class="mt-12 pt-6 border-t border-(--border-color) not-prose flex items-center justify-between text-sm"><a href="/blog" class="text-(--accent-color) hover:underline font-medium">&larr; Back to Blog</a><div class="text-(--text-muted) text-xs">Written by Anuradha Wickramarachchi</div></footer></article></main><footer class="border-t border-(--border-color) bg-(--bg-secondary) mt-20 py-10 text-sm text-(--text-muted)"><div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4"><div><p>&copy; 2026 Anuradha Wickramarachchi. All rights reserved.</p><p class="text-xs mt-1">Built with Astro &middot; Published via GitHub Pages</p></div><!-- Social links --><div class="flex items-center gap-4 text-xs"><a href="https://github.com/anuradhawick" target="_blank" rel="noreferrer noopener" class="hover:text-(--accent-color) transition-colors">GitHub</a><a href="https://www.linkedin.com/in/anuradhawick/" target="_blank" rel="noreferrer noopener" class="hover:text-(--accent-color) transition-colors">LinkedIn</a><a href="https://scholar.google.com.au/citations?user=u-rFXwUAAAAJ&hl=en" target="_blank" rel="noreferrer noopener" class="hover:text-(--accent-color) transition-colors">Scholar</a><a href="https://bsky.app/profile/anuradhawick.bsky.social" target="_blank" rel="noreferrer noopener" class="hover:text-(--accent-color) transition-colors">Bluesky</a><a href="mailto:info@anuradhawick.com" class="hover:text-(--accent-color) transition-colors">Email</a><a href="/rss.xml" class="hover:text-(--accent-color) transition-colors">RSS</a></div></div></footer></body></html>
