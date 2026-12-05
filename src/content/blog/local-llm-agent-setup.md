@@ -14,7 +14,7 @@ So I consolidated the whole thing into a single self-contained repo: [my-local-a
 
 ## Hardware: 2× RTX 3090 (NVLink, 48 GB VRAM)
 
-The target hardware is two RTX 3090s bridged with NVLink, giving a combined 48 GB of VRAM. That's the number that matters most: with a 128K context, a 27B–35B model with KV cache needs about 22–28 GB, so both models fit comfortably while leaving headroom for the second GPU.
+The target hardware is two RTX 3090s bridged with NVLink, giving a combined 48 GB of VRAM. That's the number that matters most: with a 128K context, a 27B–35B model with a `q8_0` KV cache needs roughly 22–25 GB, so both models fit comfortably across the pair.
 
 ## Inference: repo-contained Ollama
 
@@ -25,19 +25,19 @@ Rather than relying on the system `ollama.service`, the repo ships its own user-
 
 I run two models at 128K context with Flash Attention and a `q8_0` KV cache:
 
-| Model | Role | Size | VRAM @ 128K | Speed |
+| Model | Role | Size (disk) | VRAM @ 128K | Speed |
 |---|---|---|---|---|
-| `qwen3.8:27b` | Default deep-reasoning coder | ~17.7 GB | ~22 GB | ~126 tok/s |
-| `qwen3.6:35b` | Fast MoE secondary | ~22.6 GB | ~28 GB | ~228 tok/s |
+| `qwen4:35b-a3b` | Default agentic MoE coder (MTP, vision) | ~37 GB | ~25 GB | ~140 tok/s |
+| `qwen3.8:27b` | Lightweight dense coder | ~17.7 GB | ~22 GB | ~126 tok/s |
 
-That tok/s range is genuinely usable in a TUI, and both models fit simultaneously — you can swap them mid-session without a restart.
+Both fit across the NVLink-pooled 48 GB — you can swap them mid-session without a restart.
 
 ## Agent harnesses: Pi and OpenCode
 
 I run two terminal agents against the same local models so neither is a dead end:
 
 - **[Pi](https://pi.dev/)** (`@earendil-works/pi-coding-agent`) is my default. It's minimal, has built-in subagents (`scout`, `planner`, `worker`, `reviewer`) and workflow commands like `/implement`, `/scout-and-plan`, and `/implement-and-review`. I like that MCP exposure is explicit — servers are either `direct` (always in context) or `deferred` (available on demand), which matters a lot for moderate-context local models.
-- **[OpenCode](https://opencode.ai/)** is the alternative TUI, wired to the exact same local models, skills, and MCP servers. Bonus: `just web` boots a web chat UI bound to `0.0.0.0:4096`, so I can poke at the agent from my phone on the same LAN.
+- **[OpenCode](https://opencode.ai/)** is the alternative TUI, wired to the exact same local models, skills, and MCP servers. Bonus: `just web` boots a web chat UI bound to `0.0.0.0:4096`, so I can poke at the agent from my phone on the same LAN — and it can require HTTP basic auth via `OPENCODE_SERVER_USERNAME`/`OPENCODE_SERVER_PASSWORD` in `.env`.
 
 On top of both sits the **[ECC](https://github.com/affaan-m/ecc)** operating layer — core profile plus curated TDD, review, and security skills — so both harnesses share the same behavioral rules instead of each accumulating their own.
 
@@ -60,7 +60,7 @@ Everything is orchestrated by a [justfile](https://just.systems/), so the muscle
 
 ```bash
 just setup          # install repo-local tools, ECC core, verify MCP connections
-just models         # start Ollama + pull both models (~40 GB total)
+just models         # start Ollama + pull both models (~55 GB total)
 just index ./myapp  # build the CodeGraph AST index for a target repo
 just pi ./myapp     # launch Pi (auto-starts Ollama; Ctrl+P switches models)
 just monitor        # ECC Control Pane web UI, live-synced with Pi sessions
