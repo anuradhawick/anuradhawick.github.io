@@ -141,6 +141,26 @@ const categories: TemplateCategory[] = [
     ]
   },
   {
+    name: 'AI & Agentic Development',
+    description: 'Self-contained local AI engineering environments and agentic coding blueprints.',
+    templates: [
+      {
+        title: 'My Local Agent Setup — Self-Hosted Agentic AI Environment',
+        badge: 'Ollama · Local LLMs · MCP · ECC',
+        badgeColor: 'bg-violet-500/10 text-violet-600 dark:text-violet-400',
+        description: 'A self-contained, repo-contained local agentic AI development environment tuned for 2× RTX 3090 GPUs (NVLink, 48 GB VRAM). Everything — configs, launchers, MCP servers, sessions, and models — lives inside the repo: Ollama serves Qwen3 MoE coding models at ~140 tok/s, with Pi and OpenCode agent harnesses, the ECC agent operating layer, and six MCP servers wired behind a single justfile.',
+        githubUrl: 'https://github.com/anuradhawick/my-local-agent-setup',
+        image: '/assets/uploads/my-local-agent-setup.png',
+        highlights: [
+          'Repo-contained Ollama inference with Qwen3 MoE coder models (~140 tok/s @ 128K context)',
+          'Pi & OpenCode agent harnesses sharing local models, ECC, and MCP servers',
+          'Six MCP servers wired in: CodeGraph AST index, Context7, DeepWiki, Fetch, DuckDuckGo, Playwright Browser',
+          'Single justfile entrypoint: setup, models, indexing, launch, GPU monitoring, and verification'
+        ]
+      }
+    ]
+  },
+  {
     name: 'Package Publishing & Developer Blueprints',
     description: 'Reference implementations for package structure, automated testing, and distribution.',
     templates: [
@@ -173,7 +193,7 @@ const categories: TemplateCategory[] = [
         Templates &amp; Starters
       </h1>
       <p class="text-base sm:text-lg text-(--text-secondary) mt-2">
-        Reusable infrastructure-as-code blueprints, full-stack web applications, database extensions, and package publishing starters.
+        Reusable infrastructure-as-code blueprints, full-stack web applications, database extensions, local AI environments, and package publishing starters.
       </p>
     </div>
 
