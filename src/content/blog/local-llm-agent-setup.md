@@ -2,6 +2,7 @@
 title: "My Local LLM Agentic Setup: Agentic Coding on 2× RTX 3090"
 description: "A self-contained local agentic AI development setup running on 2× RTX 3090 — repo-contained Ollama, Pi and OpenCode harnesses, ECC skills, and an MCP server stack."
 pubDate: 2026-12-05
+updatedDate: 2026-12-20
 heroImage: "/blogs/local-llm-agent-setup/local-llm-agent-setup.png"
 tags: ["local-llm", "ollama", "ai-agents", "mcp", "gpu"]
 categories: ["Tech"]
@@ -14,21 +15,21 @@ So I consolidated the whole thing into a single self-contained repo: [my-local-a
 
 ## Hardware: 2× RTX 3090 (NVLink, 48 GB VRAM)
 
-The target hardware is two RTX 3090s bridged with NVLink, giving a combined 48 GB of VRAM. That's the number that matters most: with a 128K context, a 27B–35B model with a `q8_0` KV cache needs roughly 22–25 GB, so both models fit comfortably across the pair.
+The target hardware is two RTX 3090s bridged with NVLink, giving a combined 48 GB of VRAM. That's the number that matters most: with a 256K context, a 27B–35B model with a `q8_0` KV cache needs roughly 22–27 GB, so both models fit comfortably across the pair.
 
 ## Inference: repo-contained Ollama
 
 Rather than relying on the system `ollama.service`, the repo ships its own user-level Ollama daemon under `./data/ollama-bin` with models stored under `./data/ollama/models`. Two big wins:
 
 - **No sudo, no systemd conflicts.** It's just a binary in your repo, started via `just start`.
-- **Reproducible.** The binary version (`v0.40.21`) is known, and `just upgrade-ollama` bumps it when you want.
+- **Reproducible.** The binary version (`v0.40.25`) is known, and `just upgrade-ollama` bumps it when you want.
 
-I run two models at 128K context with Flash Attention and a `q8_0` KV cache:
+I run two models at 256K context with Flash Attention and a `q8_0` KV cache:
 
-| Model | Role | Size (disk) | VRAM @ 128K | Speed |
+| Model | Role | Size (disk) | VRAM @ 256K | Speed |
 |---|---|---|---|---|
-| `qwen4:35b-a3b` | Default agentic MoE coder (MTP, vision) | ~37 GB | ~25 GB | ~140 tok/s |
-| `qwen3.8:27b` | Lightweight dense coder | ~17.7 GB | ~22 GB | ~126 tok/s |
+| `qwen4:35b-a3b` | Default agentic MoE coder (MTP, vision) | 36 GB | ~27 GB | ~140 tok/s |
+| `qwen3.8:27b` | Lightweight dense coder | 17 GB | ~22 GB | ~126 tok/s |
 
 Both fit across the NVLink-pooled 48 GB — you can swap them mid-session without a restart.
 
@@ -37,7 +38,7 @@ Both fit across the NVLink-pooled 48 GB — you can swap them mid-session withou
 I run two terminal agents against the same local models so neither is a dead end:
 
 - **[Pi](https://pi.dev/)** (`@earendil-works/pi-coding-agent`) is my default. It's minimal, has built-in subagents (`scout`, `planner`, `worker`, `reviewer`) and workflow commands like `/implement`, `/scout-and-plan`, and `/implement-and-review`. I like that MCP exposure is explicit — servers are either `direct` (always in context) or `deferred` (available on demand), which matters a lot for moderate-context local models.
-- **[OpenCode](https://opencode.ai/)** is the alternative TUI, wired to the exact same local models, skills, and MCP servers. Bonus: `just web` boots a web chat UI bound to `0.0.0.0:4096`, so I can poke at the agent from my phone on the same LAN — and it can require HTTP basic auth via `OPENCODE_SERVER_USERNAME`/`OPENCODE_SERVER_PASSWORD` in `.env`.
+- **[OpenCode](https://opencode.ai/)** is the alternative TUI, wired to the exact same local models, skills, and MCP servers. Bonus: `just web` boots a web chat UI (localhost by default; pass `host="0.0.0.0"` to bind the LAN), so I can poke at the agent from my phone on the same LAN — OpenCode v2 fixes the login username to `opencode`, with the password coming from `OPENCODE_SERVER_PASSWORD` in `.env`.
 
 On top of both sits the **[ECC](https://github.com/affaan-m/ecc)** operating layer — core profile plus curated TDD, review, and security skills — so both harnesses share the same behavioral rules instead of each accumulating their own.
 
@@ -51,6 +52,7 @@ This is the part I'd tell anyone starting with local models: **your context budg
 - **Fetch** — live web docs and release notes as markdown.
 - **Web Search** — zero-key DuckDuckGo search via `duckduckgo-mcp-server`.
 - **Browser** — `@playwright/mcp` driving system Chrome headless, for JS-heavy pages, clicking, screenshots, and QA-ing local apps.
+- **Computer Use** — `computer-use-linux` driving the native Linux desktop (GNOME Wayland/X11): AT-SPI2 accessibility trees, bounded screenshots, window targeting, and mouse/keyboard input — for desktop apps a browser can't reach. `just computer-use-setup` wires up AT-SPI2 and window targeting without sudo.
 
 Everything except CodeGraph is `deferred` in Pi: the model sees the tool exists and calls it when needed, instead of paying context for every tool description all the time.
 
@@ -72,6 +74,10 @@ A few recipes I use more than I expected:
 - `just sessions` / `just export-session` — Pi sessions are JSONL files in `data/pi-sessions/`, and I can export one to an interactive HTML report. Great for reviewing what the agent actually did.
 - `just gpu` — `nvtop` on the dual 3090s, watching both cards split the load.
 - `just gpu-tuning` — optional persistence mode + 300W power cap on both cards (needs sudo).
+
+Since those web UIs default to localhost, the repo also wires up Tailscale for access from anywhere: `just ts-setup` (one-time, sudo) enables Tailscale SSH, and `just ts-on` / `just ts-monitor-on` serve the OpenCode web UI and ECC Control Pane over private Tailnet HTTPS (`https://<host>.<tailnet>.ts.net`) — never via funnel, so access stays strictly inside my tailnet. `just pair-ts` prints a one-time pairing link + QR code for my phone and desktop.
+
+One more addition since this post first ran: the repo now also carries [Rakazo](https://github.com/elie222/rakazo) — an open-source, self-hosted stack for running your own AI teammates with persistent memory, routines, and computer use — but that one deserves its own write-up, so I'll cover the setup in a future post.
 
 ## Where I'd go further
 
