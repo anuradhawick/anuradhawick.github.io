@@ -55,11 +55,21 @@ My only prompt was
 
 As you can see on the right had side, it has its chrome, on GPUI website, and it has already navigated to the forms page. Then I go ahead and give another prompt, directly to this bot - asking it to communicate to the **Developer** bot. Yes!! you can tag other bots and they can talk among themselves. And then the developer bot goes on to burn tokens to build the app. It gets a great summary from the doc reader so it is never lost. If needed developer can talk to doc reader to fetch more docs (or do that by themselves).
 
-![Read GPUI docs](/blogs/rakazo-local-agentic-bots/doc-reader-to-dev.png)
+![Chat message from Doc Reader to Developer](/blogs/rakazo-local-agentic-bots/doc-reader-to-dev.png)
+
+This is the end result. **Doc Reader** got the reply from **Deverloper** and the artefacts got passed over in a zip file. You can configure things in ways that you get the end result in other avenues. For example, you can add github integration so it can create a repo and upload.
+
+![Chat message from Developer to Doc Reader](/blogs/rakazo-local-agentic-bots/dev-to-doc-reader.png)
+
+For completeness this is what it created.
+
+![What they created at the end](/blogs/rakazo-local-agentic-bots/result.png)
+
+### Group Chats for Bots (And You!)
 
 Above task was boring - something more fun is a group chat with bots. I will leave that to the reader. But as a teaser, see my efforts in building some small app.
 
-![Read GPUI docs](/blogs/rakazo-local-agentic-bots/group-chat.png)
+![Group Chat](/blogs/rakazo-local-agentic-bots/group-chat.png)
 
 These guys went crazy - even filed a bug on my behalf and delivered "A Sofware". Vibe coded tools need lot of real developer love to be maintainable and usable. But that is a different debate.
 
@@ -67,7 +77,7 @@ These guys went crazy - even filed a bug on my behalf and delivered "A Sofware".
 
 This I think is the biggest financial gain for me at this time. Remember, these bots get their own computers. So I created a bot who is continuously monitoring supermarket specials (Coles Website). I have asked it to create a routine that makes to do some price scouting for me based on my requirements. And it works wonders.
 
-![Read GPUI docs](/blogs/rakazo-local-agentic-bots/household-worker.png)
+![Household Worker Bot](/blogs/rakazo-local-agentic-bots/household-worker.png)
 
 This is super duper useful and I can possibly save money!
 
